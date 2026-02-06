@@ -1,0 +1,15 @@
+FROM fedora:latest
+
+RUN dnf install -y sudo jq curl vim
+
+# Setup test user
+RUN useradd -m testuser && echo "testuser ALL=(ALL) ALL" >> /etc/sudoers
+
+# Copy files
+COPY . /app
+WORKDIR /app
+
+# Run Install
+RUN ./install.sh
+
+CMD ["tail", "-f", "/dev/null"]

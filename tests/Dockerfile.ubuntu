@@ -1,0 +1,15 @@
+FROM ubuntu:latest
+
+RUN apt-get update && apt-get install -y sudo jq curl vim
+
+# Setup test user
+RUN useradd -m testuser && echo "testuser ALL=(ALL) ALL" >> /etc/sudoers
+
+# Copy files
+COPY . /app
+WORKDIR /app
+
+# Run Install
+RUN ./install.sh
+
+CMD ["tail", "-f", "/dev/null"]

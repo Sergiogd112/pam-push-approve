@@ -1,0 +1,16 @@
+FROM archlinux:latest
+
+RUN pacman -Syu --noconfirm sudo jq curl vim
+
+# Setup test user
+RUN useradd -m testuser && echo "testuser ALL=(ALL) ALL" >> /etc/sudoers
+
+# Copy files
+COPY . /app
+WORKDIR /app
+
+# Run Install (simulated)
+RUN ./install.sh
+
+# Entrypoint to keep container alive for manual testing
+CMD ["tail", "-f", "/dev/null"]
